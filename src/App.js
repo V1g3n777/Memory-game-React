@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { MemoryGame } from "./components/MemoryGame";
+import "./App.css";
 
 function App() {
-  return (
+  const [cardCount, setCardCount] = useState(null);
+
+  if (cardCount) {
+    return (
+      <MemoryGame cardCount={cardCount} onGoBack={() => setCardCount(null)} />
+    );
+  }
+
+  return(
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="menu"> 
+        <h1>Memory game</h1>
+        <p>Select Difficulty</p>
+
+        <div className="difficulty-buttons">
+            <button onClick={() => setCardCount(6)}>6 Cards (3 pairs)</button>
+            <button onClick={() => setCardCount(10)}>10 Cards (5 pairs)</button>
+            <button onClick={() => setCardCount(12)}>12 cards(6 pairs)</button>
+        </div>
+      </div>
     </div>
-  );
+  ) 
 }
 
 export default App;
